@@ -704,6 +704,28 @@
             color: #fff;
         }
 
+        .image-credits {
+            padding: 18px 24px;
+            border-top: 1px solid rgb(255 255 255 / 12%);
+            background: var(--forest-deep);
+            color: rgb(255 255 255 / 62%);
+            font-size: .68rem;
+            line-height: 1.8;
+            text-align: center;
+        }
+
+        .image-credits p {
+            width: min(1200px, 100%);
+            margin: 0 auto;
+        }
+
+        .image-credits a {
+            color: #e6edc2;
+            text-decoration: underline;
+            text-decoration-color: rgb(230 237 194 / 42%);
+            text-underline-offset: 2px;
+        }
+
         a:focus-visible {
             outline: 3px solid #f4c985;
             outline-offset: 4px;
@@ -877,8 +899,8 @@
     <main>
         <section class="hero" id="home" aria-labelledby="hero-title">
             <img class="hero-image"
-                src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&amp;fit=crop&amp;w=2000&amp;q=88"
-                alt="Quiet tropical backwater framed by lush green trees" fetchpriority="high">
+                src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Houseboat_on_Punnamada_Backwaters_-Kerala.jpg/1920px-Houseboat_on_Punnamada_Backwaters_-Kerala.jpg"
+                alt="A traditional houseboat cruising the Punnamada backwaters in Kerala" fetchpriority="high">
             <div class="hero-shade" aria-hidden="true"></div>
             <div class="hero-content">
                 <div class="hero-main-copy">
@@ -933,8 +955,8 @@
 
             <div class="destination-grid">
                 <article class="destination-card">
-                    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&amp;fit=crop&amp;w=900&amp;q=82"
-                        alt="Misty green mountain landscape" loading="lazy">
+                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Munnar_-_Lockhart_tea_plantation.jpg/1920px-Munnar_-_Lockhart_tea_plantation.jpg"
+                        alt="Neatly terraced tea plantations in Munnar, Kerala" loading="lazy">
                     <span class="destination-tag">01 &nbsp; / &nbsp; Highlands</span>
                     <div class="destination-content">
                         <span>Highland air</span>
@@ -944,8 +966,8 @@
                 </article>
 
                 <article class="destination-card">
-                    <img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&amp;fit=crop&amp;w=900&amp;q=82"
-                        alt="Tropical backwater bordered by dense greenery" loading="lazy">
+                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Kerala_backwater_scene.jpg/1920px-Kerala_backwater_scene.jpg"
+                        alt="A quiet Kerala backwater scene surrounded by palms" loading="lazy">
                     <span class="destination-tag">02 &nbsp; / &nbsp; Backwaters</span>
                     <div class="destination-content">
                         <span>Waterway days</span>
@@ -955,8 +977,8 @@
                 </article>
 
                 <article class="destination-card">
-                    <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&amp;fit=crop&amp;w=900&amp;q=82"
-                        alt="Sunlit tropical beach beside a calm sea" loading="lazy">
+                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Kovalam_Beach%2C_Trivandrum%2C_Kerala%2C_India.jpg/1920px-Kovalam_Beach%2C_Trivandrum%2C_Kerala%2C_India.jpg"
+                        alt="The curved coastline and beach at Kovalam, Kerala" loading="lazy">
                     <span class="destination-tag">03 &nbsp; / &nbsp; Coast</span>
                     <div class="destination-content">
                         <span>By the sea</span>
@@ -970,8 +992,8 @@
         <section class="experience-section" id="experiences" aria-labelledby="experience-title">
             <div class="experience-inner">
                 <div class="experience-image">
-                    <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
-                        alt="A peaceful mountain lake surrounded by green hills" loading="lazy">
+                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Fort_Kochi_-_Fisher_-_1.jpg/1920px-Fort_Kochi_-_Fisher_-_1.jpg"
+                        alt="A traditional Chinese fishing net on the waterfront at Fort Kochi" loading="lazy">
                     <span class="image-note">Field notes &nbsp; / &nbsp; Find room to wander</span>
                 </div>
                 <div class="experience-copy">
@@ -1026,6 +1048,21 @@
             </nav>
         </div>
     </footer>
+    <aside class="image-credits" aria-label="Image credits">
+        <p>
+            Image credits:
+            <a href="https://commons.wikimedia.org/wiki/File:Houseboat_on_Punnamada_Backwaters_-Kerala.jpg"
+                target="_blank" rel="noopener noreferrer">Punnamada houseboat — Varghesepunnamada, CC BY 4.0</a>;
+            <a href="https://commons.wikimedia.org/wiki/File:Munnar_-_Lockhart_tea_plantation.jpg"
+                target="_blank" rel="noopener noreferrer">Munnar tea plantation — Ingo Mehling, CC BY-SA 4.0</a>;
+            <a href="https://commons.wikimedia.org/wiki/File:Kerala_backwater_scene.jpg"
+                target="_blank" rel="noopener noreferrer">Kerala backwater — thursdaynext, CC BY 2.0</a>;
+            <a href="https://commons.wikimedia.org/wiki/File:Kovalam_Beach,_Trivandrum,_Kerala,_India.jpg"
+                target="_blank" rel="noopener noreferrer">Kovalam Beach — Nikhilb239, CC BY-SA 4.0</a>;
+            <a href="https://commons.wikimedia.org/wiki/File:Fort_Kochi_-_Fisher_-_1.jpg"
+                target="_blank" rel="noopener noreferrer">Fort Kochi fishing net — Ingo Mehling, CC BY-SA 4.0</a>.
+        </p>
+    </aside>
 </body>
 
 </html>
