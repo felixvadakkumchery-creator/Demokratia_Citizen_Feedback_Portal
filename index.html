@@ -150,8 +150,16 @@
 
         .hero-content {
             position: relative;
+            display: grid;
             width: min(1200px, 100%);
+            grid-template-columns: minmax(0, 1fr) 260px;
+            align-items: center;
+            gap: clamp(32px, 5vw, 72px);
             margin: 0 auto;
+        }
+
+        .hero-main-copy {
+            max-width: 720px;
         }
 
         .eyebrow {
@@ -239,6 +247,57 @@
             letter-spacing: .06em;
         }
 
+        .hero-aside {
+            align-self: end;
+            margin-bottom: 8px;
+            padding: 21px;
+            border: 1px solid rgb(255 255 255 / 27%);
+            border-radius: 16px;
+            background: rgb(15 43 37 / 42%);
+            box-shadow: 0 16px 40px rgb(0 0 0 / 12%);
+            backdrop-filter: blur(14px);
+        }
+
+        .hero-aside-label {
+            display: block;
+            margin-bottom: 12px;
+            color: var(--lime);
+            font-size: .68rem;
+            font-weight: 750;
+            letter-spacing: .13em;
+            text-transform: uppercase;
+        }
+
+        .hero-aside strong {
+            display: block;
+            margin-bottom: 8px;
+            font-family: var(--serif);
+            font-size: 1.45rem;
+            font-weight: 400;
+            line-height: 1.15;
+        }
+
+        .hero-aside p {
+            margin: 0;
+            color: rgb(255 255 255 / 76%);
+            font-size: .8rem;
+            line-height: 1.6;
+        }
+
+        .hero-aside-rule {
+            height: 1px;
+            margin: 16px 0 13px;
+            background: rgb(255 255 255 / 20%);
+        }
+
+        .hero-aside-meta {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            color: rgb(255 255 255 / 80%);
+            font-size: .7rem;
+        }
+
         .intro-strip {
             position: relative;
             z-index: 2;
@@ -254,6 +313,11 @@
 
         .intro-fact {
             padding: 22px clamp(18px, 3vw, 34px);
+            transition: background .2s ease;
+        }
+
+        .intro-fact:hover {
+            background: #f7f9f1;
         }
 
         .intro-fact + .intro-fact {
@@ -279,6 +343,17 @@
             width: min(1200px, calc(100% - 48px));
             margin: 0 auto;
             padding: 100px 0;
+        }
+
+        .section-heading .eyebrow,
+        .experience-copy .eyebrow {
+            letter-spacing: .15em;
+        }
+
+        .section-heading h2,
+        .experience-copy h2,
+        .planner h2 {
+            text-wrap: balance;
         }
 
         .section-top {
@@ -339,12 +414,14 @@
 
         .destination-card {
             position: relative;
-            min-height: 370px;
+            min-height: 410px;
             overflow: hidden;
-            border-radius: 13px;
+            border: 1px solid rgb(255 255 255 / 65%);
+            border-radius: 18px;
             background: #d6ddd4;
             color: #fff;
             isolation: isolate;
+            box-shadow: 0 16px 38px rgb(34 53 44 / 10%);
         }
 
         .destination-card img,
@@ -358,16 +435,32 @@
 
         .destination-card img {
             object-fit: cover;
-            transition: transform .45s ease;
+            transition: transform .7s cubic-bezier(.2, .75, .25, 1);
         }
 
-        .destination-card:hover img {
-            transform: scale(1.045);
+        .destination-card:hover img,
+        .destination-card:focus-within img {
+            transform: scale(1.07);
         }
 
         .destination-card::after {
-            background: linear-gradient(180deg, transparent 25%, rgb(10 31 26 / 78%) 100%);
+            background: linear-gradient(180deg, rgb(10 31 26 / 10%) 5%, transparent 36%, rgb(10 31 26 / 82%) 100%);
             content: "";
+        }
+
+        .destination-tag {
+            position: absolute;
+            top: 17px;
+            left: 17px;
+            padding: 8px 11px;
+            border: 1px solid rgb(255 255 255 / 33%);
+            border-radius: 999px;
+            background: rgb(14 41 34 / 44%);
+            color: #fff;
+            font-size: .67rem;
+            font-weight: 700;
+            letter-spacing: .04em;
+            backdrop-filter: blur(10px);
         }
 
         .destination-content {
@@ -388,8 +481,9 @@
         .destination-content h3 {
             margin: 8px 0 6px;
             font-family: var(--serif);
-            font-size: 1.8rem;
+            font-size: 2rem;
             font-weight: 400;
+            letter-spacing: -.025em;
         }
 
         .destination-content p {
@@ -418,8 +512,10 @@
             position: relative;
             min-height: 430px;
             overflow: hidden;
-            border-radius: 13px;
+            border: 1px solid rgb(255 255 255 / 70%);
+            border-radius: 18px;
             background: #c9d4c7;
+            box-shadow: 0 18px 44px rgb(34 53 44 / 12%);
         }
 
         .experience-image img {
@@ -427,6 +523,25 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            transition: transform .7s cubic-bezier(.2, .75, .25, 1);
+        }
+
+        .experience-image:hover img {
+            transform: scale(1.04);
+        }
+
+        .image-note {
+            position: absolute;
+            right: 16px;
+            bottom: 16px;
+            left: 16px;
+            padding: 13px 15px;
+            border: 1px solid rgb(255 255 255 / 30%);
+            border-radius: 11px;
+            background: rgb(15 43 37 / 55%);
+            color: #fff;
+            font-size: .77rem;
+            backdrop-filter: blur(12px);
         }
 
         .experience-copy .eyebrow {
@@ -492,7 +607,7 @@
         .planner {
             position: relative;
             overflow: hidden;
-            padding: 76px 24px;
+            padding: 92px 24px;
             background: var(--forest);
             color: #fff;
             text-align: center;
@@ -516,6 +631,19 @@
         .planner::after {
             right: -120px;
             bottom: -240px;
+        }
+
+        .planner::before {
+            width: 440px;
+            height: 440px;
+            border-color: rgb(215 229 160 / 22%);
+            box-shadow: 0 0 0 34px rgb(215 229 160 / 4%), 0 0 0 70px rgb(215 229 160 / 3%);
+        }
+
+        .planner::after {
+            width: 390px;
+            height: 390px;
+            border-color: rgb(255 255 255 / 18%);
         }
 
         .planner-content {
@@ -585,6 +713,14 @@
             .hero {
                 min-height: 680px;
                 padding-bottom: 150px;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-aside {
+                display: none;
             }
 
             .hero-caption {
@@ -745,15 +881,27 @@
                 alt="Quiet tropical backwater framed by lush green trees" fetchpriority="high">
             <div class="hero-shade" aria-hidden="true"></div>
             <div class="hero-content">
-                <p class="eyebrow">A thoughtful travel guide</p>
-                <h1 id="hero-title">Find your<br>own Kerala.</h1>
-                <p class="hero-copy">
-                    Drift along palm-lined waterways, wake to cool mountain air,
-                    and make room for the small moments in between.
-                </p>
-                <a class="button-link" href="#destinations">
-                    Explore the state <span aria-hidden="true">&rarr;</span>
-                </a>
+                <div class="hero-main-copy">
+                    <p class="eyebrow">A thoughtful travel guide</p>
+                    <h1 id="hero-title">Find your<br>own Kerala.</h1>
+                    <p class="hero-copy">
+                        Drift along palm-lined waterways, wake to cool mountain air,
+                        and make room for the small moments in between.
+                    </p>
+                    <a class="button-link" href="#destinations">
+                        Explore the state <span aria-hidden="true">&rarr;</span>
+                    </a>
+                </div>
+                <aside class="hero-aside" aria-label="Travel inspiration">
+                    <span class="hero-aside-label">A little inspiration</span>
+                    <strong>Let the journey<br>set the pace.</strong>
+                    <p>From cool highland mornings to quiet evenings by the water.</p>
+                    <div class="hero-aside-rule"></div>
+                    <div class="hero-aside-meta">
+                        <span>3 landscapes</span>
+                        <span>Endless ways to wander</span>
+                    </div>
+                </aside>
             </div>
             <span class="hero-caption">Green mornings. Slow journeys. Warm welcomes.</span>
         </section>
@@ -787,6 +935,7 @@
                 <article class="destination-card">
                     <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&amp;fit=crop&amp;w=900&amp;q=82"
                         alt="Misty green mountain landscape" loading="lazy">
+                    <span class="destination-tag">01 &nbsp; / &nbsp; Highlands</span>
                     <div class="destination-content">
                         <span>Highland air</span>
                         <h3>The hill country</h3>
@@ -797,6 +946,7 @@
                 <article class="destination-card">
                     <img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&amp;fit=crop&amp;w=900&amp;q=82"
                         alt="Tropical backwater bordered by dense greenery" loading="lazy">
+                    <span class="destination-tag">02 &nbsp; / &nbsp; Backwaters</span>
                     <div class="destination-content">
                         <span>Waterway days</span>
                         <h3>The backwaters</h3>
@@ -807,6 +957,7 @@
                 <article class="destination-card">
                     <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&amp;fit=crop&amp;w=900&amp;q=82"
                         alt="Sunlit tropical beach beside a calm sea" loading="lazy">
+                    <span class="destination-tag">03 &nbsp; / &nbsp; Coast</span>
                     <div class="destination-content">
                         <span>By the sea</span>
                         <h3>The coastline</h3>
@@ -821,6 +972,7 @@
                 <div class="experience-image">
                     <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
                         alt="A peaceful mountain lake surrounded by green hills" loading="lazy">
+                    <span class="image-note">Field notes &nbsp; / &nbsp; Find room to wander</span>
                 </div>
                 <div class="experience-copy">
                     <p class="eyebrow">Go beyond the itinerary</p>
